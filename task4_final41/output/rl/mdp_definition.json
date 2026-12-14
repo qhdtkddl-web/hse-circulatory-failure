@@ -1,5 +1,5 @@
 {
-  "source": "Task 1 final41 (team folder HSE_Task1/data): grid, labels, static, patient_splits",
+  "source": "Task 1 final41, carrier-corrected (team folder HSE_Task1_carrier_corrected): grid, labels, static, patient_splits",
   "cohort_trajectories": 2334,
   "cohort_patients": 2078,
   "trajectories_by_split": {
@@ -43,9 +43,9 @@
   ],
   "actions": 25,
   "fluid_bin_edges_ml_per_4h": [
-    42.1,
-    168.0,
-    541.4
+    26.0,
+    125.8,
+    520.0
   ],
   "ne_eq_bin_edges_mcg_kg_min": [
     0.057,
@@ -55,11 +55,11 @@
   "reward": "terminal +100 survival / -100 in-hospital death, 0 otherwise",
   "gamma": 0.99,
   "min_action_count": 5,
-  "supported_state_actions": 971,
+  "supported_state_actions": 975,
   "share_of_clinician_decisions_supported": {
-    "train": 0.9024083110341571,
-    "validation": 0.8606324972737186,
-    "test": 0.8467413441955194
+    "train": 0.8924392675376462,
+    "validation": 0.8257360959651036,
+    "test": 0.8090631364562119
   },
   "solver": "policy iteration on the empirical MDP",
   "selected_tau": 25.0,
@@ -68,32 +68,32 @@
     "test": 37.08701323726921
   },
   "test_selected_policy": {
-    "wis": 24.671089525677452,
-    "wis_lo": -0.14195698958748018,
-    "wis_hi": 52.2075948098414,
-    "ess": 47.51602172951686,
-    "wdr": 20.532803651419915,
-    "wdr_lo": -6.617637250915471,
-    "wdr_hi": 48.3973483058787,
-    "prob_of_clinician_action": 0.14329145703611845
+    "wis": 27.334264096364354,
+    "wis_lo": -16.565935759941386,
+    "wis_hi": 69.85444515594281,
+    "ess": 14.304460824944327,
+    "wdr": 29.798151053870086,
+    "wdr_lo": 0.11871271157116559,
+    "wdr_hi": 59.059716635769306,
+    "prob_of_clinician_action": 0.1708262426743938
   },
   "test_greedy_policy": {
-    "wis": 88.63784092955346,
-    "wis_lo": -87.52741565974027,
-    "wis_hi": 96.02299216514822,
-    "ess": 1.0000464978773127,
-    "wdr": 139.18901237022766,
-    "wdr_lo": -68.90426929951106,
-    "wdr_hi": 139.95143901435233
+    "wis": -72.30985874577367,
+    "wis_lo": -97.80534397474237,
+    "wis_hi": 88.63846149735495,
+    "ess": 1.314876353153936,
+    "wdr": 97.18455641598959,
+    "wdr_lo": 92.0842250497732,
+    "wdr_hi": 152.5177876077193
   },
   "agreement_test": {
     "decisions": 3928.0,
-    "exact_action": 0.07561099796334013,
-    "fluid_bin": 0.2629837067209776,
-    "vaso_bin": 0.32331975560081466,
-    "ai_more_vaso": 0.32866598778004075,
-    "ai_less_vaso": 0.3480142566191446,
-    "ai_more_fluid": 0.34394093686354377,
-    "ai_less_fluid": 0.39307535641547864
+    "exact_action": 0.05142566191446028,
+    "fluid_bin": 0.21843177189409368,
+    "vaso_bin": 0.33324847250509165,
+    "ai_more_vaso": 0.3844195519348269,
+    "ai_less_vaso": 0.2823319755600815,
+    "ai_more_fluid": 0.4763238289205703,
+    "ai_less_fluid": 0.305244399185336
   }
 }

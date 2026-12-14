@@ -367,7 +367,7 @@ def run(grid: pd.DataFrame, labels: pd.DataFrame, static: pd.DataFrame, splits_f
 
     te_row = frontier[(frontier.split == "test")].set_index("tau")
     defs = {
-        "source": "Task 1 final41 (team folder HSE_Task1/data): grid, labels, static, patient_splits",
+        "source": "Task 1 final41, carrier-corrected (team folder HSE_Task1_carrier_corrected): grid, labels, static, patient_splits",
         "cohort_trajectories": int(b.stay_id.nunique()), "cohort_patients": int(b.subject_id.nunique()),
         "trajectories_by_split": b.groupby("split").stay_id.nunique().to_dict(), "transitions": int(len(b)),
         "train_transitions": int(len(tr)), "mortality_cohort": float(b.groupby("stay_id").death_adm.first().mean()),
