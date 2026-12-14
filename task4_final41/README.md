@@ -1,6 +1,6 @@
 # HSE Task 4 치료 정책 실행 결과
 
-입력은 팀 공유 폴더(GitHub 저장소 밖의 Drive 폴더) `HSE_Task1_carrier_corrected`의 Task 1 결과물(변수 41개 기준, 운반 수액 분류 수정본의 grid, labels, static, patient_splits)입니다. 순환부전의 정의와 onset은 Task 1 라벨(Hyland 2020 기준)을 그대로 따릅니다. MDP의 학습과 off-policy 평가에는 Task 2와 Task 3의 산출물을 사용하지 않았습니다. Task 3의 유형 배정표(`HSE_Task3/data/phenotype_assignments.csv`)는 3.5절의 유형별 기술 비교에만 사용했습니다. 코드는 팀 저장소 `jun-hash/hse-circulatory-failure`(main 728090c)의 `src/tasks/task4_policy.py`를 바탕으로 다시 작성했고, `run()` 호출 방식은 그대로 유지했습니다.
+입력은 팀 공유 폴더(GitHub 저장소 밖의 Drive 폴더) `HSE_Task1_carrier_corrected`의 Task 1 결과물(변수 41개 기준, 운반 수액 분류 수정본의 grid, labels, static, patient_splits)입니다. 순환부전의 정의와 onset은 Task 1 라벨(Hyland 2020 기준)을 그대로 따릅니다. MDP의 학습과 off-policy 평가에는 Task 2와 Task 3의 산출물을 사용하지 않았습니다. Task 3의 유형 배정표(`HSE_Task3_수정본/data/phenotype_assignments.csv`)는 3.5절의 유형별 기술 비교에만 사용했습니다. 코드는 팀 저장소 `jun-hash/hse-circulatory-failure`(main 728090c)의 `src/tasks/task4_policy.py`를 바탕으로 다시 작성했고, `run()` 호출 방식은 그대로 유지했습니다.
 
 ## 수정 이력 (2026-12-14)
 
@@ -16,7 +16,7 @@ Task 1에서 약물 운반 수액 일부가 소생 수액으로 분류되던 문
 | 탐욕 정책 test WIS / 유효 표본 수 | 88.6 / 1.0 | −72.3 / 1.3 |
 | 탐욕 정책과 의사의 일치 (승압제 / 수액 구간, test) | 32.3% / 26.3% | 33.3% / 21.8% |
 
-결론의 방향은 같습니다. 3.5절의 Task 3 유형별 비교는 수정 전 Task 1 결과로 만든 유형 배정표를 그대로 사용했으므로, Task 3이 수정본으로 다시 실행되면 갱신해야 합니다.
+결론의 방향은 같습니다. 3.5절의 Task 3 유형별 비교는 팀 공유 폴더 `HSE_Task3_수정본`의 유형 배정표 기준입니다. 이 배정표는 이전 배정표와 2,491건이 모두 같습니다. 유형을 나누는 입력(생리 변수 17개와 나이)에 수액이 들어 있지 않아, 수액 분류 수정이 유형 배정에 영향을 주지 않기 때문입니다.
 
 ## 한눈에 보는 결론
 
@@ -109,7 +109,7 @@ train 전이만으로 전이확률 P(s'|s,a)와 기대 보상을 추정하고 po
 
 ### 3.5 Task 3 유형별 비교 (validation + test, 기술 통계)
 
-Task 3의 유형 배정표를 stay_id로 결합했습니다. 이 배정표는 수정 전 Task 1 결과로 만들어진 것이어서, Task 3이 수정본으로 다시 실행되면 이 절의 표도 다시 만들어야 합니다. validation과 test의 궤적 714개 중 713개가 결합됐습니다. 값은 평균 용량 구간(0 = 무투여, 4 = 최고 구간)입니다. 표는 `policy_by_cf_phenotype.csv`에 있습니다.
+Task 3의 유형 배정표를 stay_id로 결합했습니다. 배정표는 `HSE_Task3_수정본`의 것이며, 수액은 유형을 나누는 입력이 아니어서 Task 1의 수액 분류 수정과 무관하게 같은 배정이 나옵니다. validation과 test의 궤적 714개 중 713개가 결합됐습니다. 값은 평균 용량 구간(0 = 무투여, 4 = 최고 구간)입니다. 표는 `policy_by_cf_phenotype.csv`에 있습니다.
 
 | 유형 | 궤적 / 결정 | 원내 사망률 | 승압제: 의사 / 조절 정책 / 탐욕 정책 | 수액: 의사 / 조절 정책 / 탐욕 정책 | 탐욕 정책과 의사의 일치 (승압제 / 수액) |
 |---|---:|---:|---:|---:|---:|
@@ -177,7 +177,7 @@ python scripts/run_task4.py <Task 1 data 폴더> <출력 폴더> [Task 3 표현�
 python tests/test_task4.py        # 합성 데이터 테스트 8개
 ```
 
-실행 시간은 1분 안팎입니다. 필요한 패키지는 `code/requirements-task4.txt`에 있습니다. Task 3의 유형 배정표(`HSE_Task3/data/phenotype_assignments.csv`, stay_id별 phenotype 열)를 세 번째 인자로 주면 유형별 비교표 `policy_by_cf_phenotype.csv`가 추가로 만들어집니다. 나머지 결과 파일의 수치는 이 인자의 유무와 관계없이 같습니다.
+실행 시간은 1분 안팎입니다. 필요한 패키지는 `code/requirements-task4.txt`에 있습니다. Task 3의 유형 배정표(`HSE_Task3_수정본/data/phenotype_assignments.csv`, stay_id별 phenotype 열)를 세 번째 인자로 주면 유형별 비교표 `policy_by_cf_phenotype.csv`가 추가로 만들어집니다. 나머지 결과 파일의 수치는 이 인자의 유무와 관계없이 같습니다.
 
 | 위치 | 내용 |
 |---|---|
@@ -195,7 +195,7 @@ python tests/test_task4.py        # 합성 데이터 테스트 8개
 
 ## 8. 팀에서 정할 사항
 
-- Task 3 유형별 비교는 3.5절에 추가했습니다. 발표에서 Task 3과 Task 4를 잇는 장표로 쓸지 정하면 됩니다. Task 3을 Task 1 수정본으로 다시 실행하면 유형 배정이 달라질 수 있으므로, 새 배정표가 나오면 3.5절을 다시 만들겠습니다.
+- Task 3 유형별 비교는 3.5절에 추가했습니다. 발표에서 Task 3과 Task 4를 잇는 장표로 쓸지 정하면 됩니다. 유형 배정은 `HSE_Task3_수정본` 기준으로 확인했습니다.
 - 발표에서 Task 4의 주 메시지를 "정책의 방향성"으로 둘지 "평가 근거의 한계"로 둘지 논의가 필요합니다. 위 결과는 후자를 뒷받침합니다.
 
 ## 참고 문헌
